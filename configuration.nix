@@ -411,6 +411,9 @@ in
     };
   };
 
+  # Claude Desktop (module from the claude-desktop flake input)
+  programs.claude-desktop.enable = true;
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 

@@ -7,6 +7,19 @@
     "defaultMode": "auto"
   },
   "effortLevel": "xhigh",
+  "extraKnownMarketplaces": {
+    "wiremind-cargo": {
+      "source": {
+        "source": "git",
+        "url": "git@gitlab.wiremind.io:wiremind/cargo/wiremind-cargo-marketplace.git"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "cargo-general@wiremind-cargo": true,
+    "cargo-dev@wiremind-cargo": true
+  },
   "hooks": {
     "UserPromptSubmit": [
       {

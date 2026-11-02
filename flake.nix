@@ -20,6 +20,12 @@
       url = "github:numtide/llm-agents.nix";
     };
 
+    # Claude Desktop (official Linux beta, repackaged from Anthropic's .deb)
+    claude-desktop = {
+      url = "github:poeck/claude-desktop-nix-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Terminal agent multiplexer
     tam.url = "github:ComeBertrand/tam";
 
@@ -81,6 +87,9 @@
           # Main configuration
           ./configuration.nix
           nixWorkModule
+
+          # Claude Desktop (enabled via programs.claude-desktop in configuration.nix)
+          inputs.claude-desktop.nixosModules.default
 
           # Home Manager module
           home-manager.nixosModules.home-manager
