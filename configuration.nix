@@ -238,6 +238,8 @@ in
       gnupg  # Handle PGP
       visidata  # Useful for data analysis
       postman  # API testing
+      bruno  # API testing (replacing postman)
+      bruno-cli  # Bruno CLI (bru run)
       gthumb  # Image manipulation
       peek  # Create GIF from screen
       scc  # Project eval
