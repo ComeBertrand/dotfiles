@@ -106,7 +106,6 @@ development workstation, built on **Nix flakes** (not channels). It uses:
     ├── yazi.toml                  # File manager
     ├── yazi_keymap.toml           # File manager keymaps
     ├── tam-config.toml            # Terminal agent multiplexer
-    ├── claude-settings.json       # Claude Code user settings
     │
     └── scripts/                   # Symlinked to ~/.local/bin
         ├── screenz                # Auto-configure monitors

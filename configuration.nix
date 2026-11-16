@@ -370,10 +370,6 @@ in
       ".config/tam/config.toml" = {
         source = ./sources/tam-config.toml;
       };
-      # Claude Code user settings (hooks, preferences)
-      ".claude/settings.json" = {
-        source = ./sources/claude-settings.json;
-      };
     };
     # Startup housekeeping service
     systemd.user.services.morning = {

@@ -241,7 +241,6 @@ dotfiles/
     ├── yazi.toml              # File manager
     ├── yazi_keymap.toml       # File manager keymaps
     ├── tam-config.toml        # Terminal agent multiplexer
-    ├── claude-settings.json   # Claude Code user settings
     ├── zen.nix                # Zen browser HM module (declarative extensions)
     ├── config.nix             # User nixpkgs config
     │

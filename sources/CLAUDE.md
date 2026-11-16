@@ -255,7 +255,6 @@ system-wide in `../configuration.nix`, not here.
 | `direnv.toml` | `~/.config/direnv/direnv.toml` | Auto-allow Workspace directories |
 | `gpg-agent.conf` | `~/.gnupg/gpg-agent.conf` | GPG agent |
 | `tam-config.toml` | `~/.config/tam/config.toml` | Terminal agent multiplexer |
-| `claude-settings.json` | `~/.claude/settings.json` | Claude Code user settings |
 | `zen.nix` | *(HM module, imported)* | Zen browser + declarative extensions |
 
 `zen.nix` is imported as a Home Manager module rather than symlinked. Extensions come
