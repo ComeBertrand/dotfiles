@@ -135,6 +135,12 @@ in
     insertNameservers = [ "8.8.8.8" "1.1.1.1" ];
   };
 
+  # Secret Service provider. proton-vpn-cli stores its login session there and
+  # fails `protonvpn signin` without one -- i3 has no desktop to supply it. The
+  # module also enables pam_gnome_keyring on `login`, which the display manager's
+  # PAM stack includes, so the keyring is unlocked with the session password.
+  services.gnome.gnome-keyring.enable = true;
+
 
   services.displayManager = {
     # Enable GNOME
@@ -256,6 +262,7 @@ in
       libnotify  # Desktop notifications (notify-send) for hooks
       glow  # Markdown renderer for terminal
       tamPkg  # Terminal agent multiplexer
+      proton-vpn-cli  # `protonvpn` -- company VPN for admin screens; session kept in gnome-keyring
     ];
   };
 
