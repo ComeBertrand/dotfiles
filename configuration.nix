@@ -232,6 +232,7 @@ in
       kubectl  # Manage kubernetes cluster CLI
       kubernetes-helm  # Kubernetes package manager
       k9s  # Kubernetes cluster management
+      pkgs-unstable.argocd  # Argo CD CLI -- unstable to stay close to the deployed 3.5.x servers
       # The kubectl plugins mayo needs (kubelogin, kubectx/kubens,
       # kubectl_view_secret) come from ~/nix-work, see wmdotfiles.
       xsel  # Allows clipboard copy/paste
