@@ -186,21 +186,8 @@ return {
     end,
   },
 
-  -- ==========================================================================
-  -- NAVIGATION: Zellij Integration (replaces vim-tmux-navigator)
-  -- ==========================================================================
-  {
-    "swaits/zellij-nav.nvim",
-    lazy = true,
-    event = "VeryLazy",
-    keys = {
-      { "<C-h>", "<cmd>ZellijNavigateLeft<CR>", { silent = true, desc = "Navigate left" } },
-      { "<C-j>", "<cmd>ZellijNavigateDown<CR>", { silent = true, desc = "Navigate down" } },
-      { "<C-k>", "<cmd>ZellijNavigateUp<CR>", { silent = true, desc = "Navigate up" } },
-      { "<C-l>", "<cmd>ZellijNavigateRight<CR>", { silent = true, desc = "Navigate right" } },
-    },
-    opts = {},
-  },
+  -- NAVIGATION: Ctrl+h/j/k/l across nvim splits and zellij panes is a local
+  -- helper in config/keymaps.lua (no plugin: zellij-nav.nvim errored outside zellij)
 
   -- ==========================================================================
   -- GIT: Git Signs (replaces gitgutter)

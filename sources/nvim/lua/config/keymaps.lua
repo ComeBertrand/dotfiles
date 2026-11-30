@@ -8,14 +8,51 @@ local map = vim.keymap.set
 local opts = { noremap = true, silent = true }
 
 -- ============================================================================
--- WINDOW NAVIGATION (Terminal Mode)
+-- WINDOW NAVIGATION (Ctrl+h/j/k/l, Normal + Terminal Mode, zellij-aware)
 -- ============================================================================
--- Normal mode Ctrl+h/j/k/l handled by zellij-nav.nvim (see plugins/init.lua)
--- Mark terminal as "was in insert" before navigating away
-map("t", "<C-h>", function() vim.b.terminal_insert = true; vim.cmd("stopinsert"); vim.cmd("ZellijNavigateLeft") end, opts)
-map("t", "<C-j>", function() vim.b.terminal_insert = true; vim.cmd("stopinsert"); vim.cmd("ZellijNavigateDown") end, opts)
-map("t", "<C-k>", function() vim.b.terminal_insert = true; vim.cmd("stopinsert"); vim.cmd("ZellijNavigateUp") end, opts)
-map("t", "<C-l>", function() vim.b.terminal_insert = true; vim.cmd("stopinsert"); vim.cmd("ZellijNavigateRight") end, opts)
+-- Move to the nvim split in that direction. At the edge of nvim, hand focus
+-- to the neighbouring zellij pane when running inside zellij; outside zellij
+-- (or with nothing there) the key is a silent no-op.
+local nav_dirs = { h = "left", j = "down", k = "up", l = "right" }
+
+local function has_split(key)
+  return vim.fn.winnr(key) ~= vim.fn.winnr()
+end
+
+local function zellij_move_focus(key)
+  if vim.env.ZELLIJ then
+    -- Async, errors ignored: at a zellij edge this is a no-op anyway
+    pcall(vim.system, { "zellij", "action", "move-focus", nav_dirs[key] })
+  end
+end
+
+for key, dir in pairs(nav_dirs) do
+  local lhs = "<C-" .. key .. ">"
+  local map_opts = vim.tbl_extend("force", opts, { desc = "Navigate " .. dir })
+
+  map("n", lhs, function()
+    if has_split(key) then
+      vim.cmd.wincmd(key)
+    else
+      zellij_move_focus(key)
+    end
+  end, map_opts)
+
+  -- Terminal mode: when leaving the terminal (to a split or a zellij pane),
+  -- leave insert mode and flag it so the WinEnter autocmd restores it on
+  -- return. With nowhere to go (edge, outside zellij), stay in insert mode.
+  map("t", lhs, function()
+    if has_split(key) then
+      vim.b.terminal_insert = true
+      vim.cmd("stopinsert")
+      vim.cmd.wincmd(key)
+    elseif vim.env.ZELLIJ then
+      vim.b.terminal_insert = true
+      vim.cmd("stopinsert")
+      zellij_move_focus(key)
+    end
+  end, map_opts)
+end
 
 -- ============================================================================
 -- WINDOW RESIZING (Normal Mode)

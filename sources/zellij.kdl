@@ -3,7 +3,7 @@
 //
 // Navigation model (with zellij-autolock):
 //   Plain terminal pane (normal mode): Ctrl+h/j/k/l moves between Zellij panes
-//   Neovim/Vim pane (locked mode):     Ctrl+h/j/k/l passes to Neovim (zellij-nav.nvim)
+//   Neovim/Vim pane (locked mode):     Ctrl+h/j/k/l passes to Neovim (nvim keymaps.lua)
 //   Autolock switches modes automatically based on running process
 
 // Use bash as default shell
