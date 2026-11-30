@@ -283,11 +283,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1795179365,
-        "narHash": "sha256-Q5mYdDZRPHu3ZuMlnfv6lYubZIwRdz+RYc4OfzDJrcE=",
+        "lastModified": 1795873438,
+        "narHash": "sha256-90CblOCRx+tyHWys7xgz20hgXft44LYeKDkssA5qnJI=",
         "owner": "ComeBertrand",
         "repo": "tam",
-        "rev": "7a9e1ff09935cc51ea7b8ca883ffb0b376bdb490",
+        "rev": "a5cc350869799c0b32a1d3011480e614a9938dff",
         "type": "github"
       },
       "original": {

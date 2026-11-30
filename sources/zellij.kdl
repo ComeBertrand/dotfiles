@@ -18,23 +18,34 @@ pane_frames false
 // Scrollback
 scroll_buffer_size 10000
 
-// No mouse
-mouse_mode false
+// Mouse: a drag selects within the pane (zellij's selection); programs that
+// ask for the mouse get it (tam's dashboard selects and copies its own text).
+// Shift-drag is kitty's own selection.
+mouse_mode true
 
 // Use nvim for scrollback editing (Ctrl+b [)
 scrollback_editor "nvim"
 
-// Copy on select (like vim visual mode)
-copy_on_select true
+// No copy on release: Ctrl+Shift+C copies the selection (see shared below)
+copy_on_select false
 
 // Disable startup tips
 show_startup_tips false
 
-// Autolock plugin — auto-lock when nvim/vim/git/fzf run
+// Disable pane attention tracking (0.46+): no Inbox tab in the session manager
+// (which otherwise opens on it first), no frame/tab markers, no startup card,
+// no desktop notifications
+attention {
+    enabled false
+}
+
+// Autolock plugin — auto-lock when nvim/vim/git/fzf run, and tam: a tam
+// shell's nvim runs on the tam daemon's PTY, so the pane's process is `tam`
+// (dashboard, attach), never nvim: Ctrl+h/j/k/l must pass to it.
 plugins {
     autolock location="file:~/.config/zellij/plugins/zellij-autolock.wasm" {
         is_enabled true
-        triggers "nvim|vim|git|fzf|zoxide|atuin"
+        triggers "nvim|vim|git|fzf|zoxide|atuin|tam"
         reaction_seconds "0.3"
         print_to_log false
     }
@@ -46,6 +57,13 @@ load_plugins {
 
 // Keybindings — tmux-like with Ctrl+b prefix
 keybinds clear-defaults=true {
+    // Every mode: Ctrl+Shift+C copies zellij's selection. kitty passes the key
+    // on only when it has no selection of its own (copy_or_noop); bound in
+    // every mode so that it never reaches a program as a plain Ctrl+C.
+    shared {
+        bind "Ctrl Shift c" { Copy; }
+    }
+
     // Normal mode: direct pane navigation + Ctrl+b for tmux mode
     normal {
         bind "Ctrl b" { SwitchToMode "tmux"; }
