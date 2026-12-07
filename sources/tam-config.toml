@@ -16,6 +16,9 @@ finder = "fzf"
 [notify]
 command = "notify-send --urgency=critical --app-name=tam 'tam: {task}' '{status}'"
 
+[tui]
+scroll_mode = "nvim"  # v opens the pane's text in nvim (ctrl-] or :q back to the list)
+
 [[tui.commands]]
 name = "open"
 key = "o"
