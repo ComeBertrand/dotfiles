@@ -9,9 +9,9 @@ local opt = vim.opt
 -- CORE SETTINGS
 -- ============================================================================
 
--- Encoding
-opt.encoding = "utf-8"
-opt.fileencoding = "utf-8"
+-- Encoding: nvim is always utf-8, and an empty 'fileencoding' writes utf-8, so
+-- nothing to set. Setting 'fileencoding' here also broke `nvim -M` (E21: tam's
+-- read-only scroll mode), aborting the whole config before plugins loaded.
 
 -- Python host (ensure pynvim is available)
 local python3 = vim.fn.exepath("python3")
