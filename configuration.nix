@@ -263,7 +263,7 @@ in
       libnotify  # Desktop notifications (notify-send) for hooks
       glow  # Markdown renderer for terminal
       tamPkg  # Terminal agent multiplexer
-      proton-vpn-cli  # `protonvpn` -- company VPN for admin screens; session kept in gnome-keyring
+      pkgs-unstable.proton-vpn-cli  # `protonvpn` -- company VPN for admin screens; session kept in gnome-keyring
     ];
   };
 
